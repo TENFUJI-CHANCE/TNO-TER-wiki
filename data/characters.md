@@ -10,7 +10,7 @@
     - 分类: 西北国防阵线       ← 顶部标签页的分组，同一分类的人会聚在一页
     - 头像: cpc_maozedong.png  ← 可选，相对 ./image/character/；
                               不写时自动尝试 ./image/character/<id>.png；
-                              子目录写法也行：CPC/CPC_He_Long.png
+                              子目录写法也行：cpc/cpc_helong.png
 
     （空一行）
 
@@ -89,9 +89,213 @@
 - id: cpc_liulantao
 - 分类: 西北国防阵线
 
-## 李富春
-- id: xik_lifuchun
-- 分类: 西南国防阵线
+## 薄一波
+- id: cpc_boyibo
+- 分类: 西北国防阵线
+
+## 陈锡联
+- id: cpc_chenxilian
+- 分类: 西北国防阵线
+
+## 陈正湘
+- id: cpc_chenzhengxiang
+- 分类: 西北国防阵线
+
+## 丁盛
+- id: cpc_dingsheng
+- 分类: 西北国防阵线
+
+## 贺晋年
+- id: cpc_hejinnian
+- 分类: 西北国防阵线
+
+## 贺龙
+- id: cpc_helong
+- 分类: 西北国防阵线
+
+## 黄克诚
+- id: cpc_huangkecheng
+- 分类: 西北国防阵线
+
+## 黄永胜
+- id: cpc_huangyongsheng
+- 分类: 西北国防阵线
+
+## 胡锡奎
+- id: cpc_huxikui
+- 分类: 西北国防阵线
+
+## 江泽民
+- id: cpc_jiangzemin
+- 分类: 西北国防阵线
+
+## 贾拓夫
+- id: cpc_jiatuofu
+- 分类: 西北国防阵线
+
+## 康生
+- id: cpc_kangsheng
+- 分类: 西北国防阵线
+
+## 李立三
+- id: cpc_lilisan
+- 分类: 西北国防阵线
+
+## 林彪
+- id: cpc_linbiao
+- 分类: 西北国防阵线
+
+## 林枫
+- id: cpc_linfeng
+- 分类: 西北国防阵线
+
+## 刘伯承
+- id: cpc_liubocheng
+- 分类: 西北国防阵线
+
+## 刘斐
+- id: cpc_liufei
+- 分类: 西北国防阵线
+
+## 刘震
+- id: cpc_liuzhen
+- 分类: 西北国防阵线
+
+## 李维汉
+- id: cpc_liweihan
+- 分类: 西北国防阵线
+
+## 李运昌
+- id: cpc_liyunchang
+- 分类: 西北国防阵线
+
+## 罗列
+- id: cpc_luolie
+- 分类: 西北国防阵线
+
+## 马明方
+- id: cpc_mamingfang
+- 分类: 西北国防阵线
+
+## 聂荣臻
+- id: cpc_nierongzhen
+- 分类: 西北国防阵线
+
+## 彭德怀
+- id: cpc_pengdehuai
+- 分类: 西北国防阵线
+
+## 秦基伟
+- id: cpc_qinjiwei
+- 分类: 西北国防阵线
+
+## 邱会作
+- id: cpc_qiuhuizuo
+- 分类: 西北国防阵线
+
+## 粟裕
+- id: cpc_suyu
+- 分类: 西北国防阵线
+
+## 谭希林
+- id: cpc_tanxilin
+- 分类: 西北国防阵线
+
+## 谭政
+- id: cpc_tanzheng
+- 分类: 西北国防阵线
+
+## 陶勇
+- id: cpc_taoyong
+- 分类: 西北国防阵线
+
+## 陶铸
+- id: cpc_taozhu
+- 分类: 西北国防阵线
+
+## 王峰
+- id: cpc_wangfeng
+- 分类: 西北国防阵线
+
+## 王稼祥
+- id: cpc_wangjiaxiang
+- 分类: 西北国防阵线
+
+## 王尚荣
+- id: cpc_wangshangrong
+- 分类: 西北国防阵线
+
+## 王树声
+- id: cpc_wangshusheng
+- 分类: 西北国防阵线
+
+## 韦杰
+- id: cpc_weijie
+- 分类: 西北国防阵线
+
+## 吴法宪
+- id: cpc_wufaxian
+- 分类: 西北国防阵线
+
+## 萧华
+- id: cpc_xiaohua
+- 分类: 西北国防阵线
+
+## 萧劲光
+- id: cpc_xiaojinguang
+- 分类: 西北国防阵线
+
+## 习仲勋
+- id: cpc_xizhongxun
+- 分类: 西北国防阵线
+
+## 许光达
+- id: cpc_xuguangda
+- 分类: 西北国防阵线
+
+## 徐海东
+- id: cpc_xuhaidong
+- 分类: 西北国防阵线
+
+## 许世友
+- id: cpc_xushiyou
+- 分类: 西北国防阵线
+
+## 徐向前
+- id: cpc_xuxiangqian
+- 分类: 西北国防阵线
+
+## 杨成武
+- id: cpc_yangchengwu
+- 分类: 西北国防阵线
+
+## 杨得志
+- id: cpc_yangdezhi
+- 分类: 西北国防阵线
+
+## 杨勇
+- id: cpc_yangyong
+- 分类: 西北国防阵线
+
+## 叶挺
+- id: cpc_yeting
+- 分类: 西北国防阵线
+
+## 张爱萍
+- id: cpc_zhangaiping
+- 分类: 西北国防阵线
+
+## 张克侠
+- id: cpc_zhangkexia
+- 分类: 西北国防阵线
+
+## 张闻天
+- id: cpc_zhangwentian
+- 分类: 西北国防阵线
+
+## 左权
+- id: cpc_zuoquan
+- 分类: 西北国防阵线
 
 ## 刘文辉
 - id: xik_liuwenhui
@@ -214,7 +418,7 @@
 
 ## 段希文
 - id: gux_duanxiwen
-- 分类：伪政府-广西军阀
+- 分类: 伪政府-广西军阀
 
 ## 盛世才
 - id: xin_shengshicai
