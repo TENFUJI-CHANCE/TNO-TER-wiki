@@ -1,5 +1,5 @@
 /* ============================================================
-   内容页：左侧 Markdown 内容 + 右侧 2×2 信息表
+   内容页：左侧 Markdown 正文 + 右侧玩法内容快速导航
    ============================================================ */
 
 .content-wrap {
@@ -14,34 +14,10 @@
   align-items: start;
 }
 
-/* ========== 左侧：横向目录 ========== */
+/* ========== 左侧：正文 ========== */
 .content-main {
   min-width: 0;
 }
-
-.content-nav {
-  position: sticky;
-  top: 84px;                       /* 让开顶部导航栏 */
-  z-index: 5;
-  display: flex;
-  gap: 8px;
-  padding: 10px 0 12px;
-  overflow-x: auto;
-  background: rgb(34, 33, 33);     /* 遮住下方滚动内容 */
-  border-bottom: 1px solid rgba(64, 228, 220, 0.25);
-  scrollbar-width: thin;
-  scrollbar-color: rgba(64, 228, 220, 0.4) transparent;
-}
-
-.content-nav::-webkit-scrollbar {
-  height: 4px;
-}
-
-.content-nav::-webkit-scrollbar-thumb {
-  background: rgba(64, 228, 220, 0.4);
-}
-
-/* 按钮样式见 main.css 的 .tab-btn（与角色页共用） */
 
 /* 切换小节时高度不剧烈跳动 */
 .content-body {
@@ -181,18 +157,19 @@
   background: rgba(64, 228, 220, 0.12);
 }
 
-/* ========== 右侧：2×2 信息表 ========== */
+/* ========== 右侧：玩法内容快速导航 ========== */
 .content-side {
   position: sticky;
   top: 84px;
 }
 
-.info-card {
-  border: 1px solid #55c8c3;
-  background: transparent;
+.side-nav {
+  border: 1px solid rgba(85, 200, 195, 0.35);
+  background: rgba(0, 0, 0, 0.18);
 }
 
-.info-card-title {
+/* 标题条沿用站内卡片的青底深字，和角色页/首页的卡片头保持同一语言 */
+.side-nav-title {
   padding: 10px 12px;
   font-size: 15px;
   font-weight: 700;
@@ -202,34 +179,82 @@
   background: #55c8c3;
 }
 
-/* 2 列 × 2 行，第一列 : 第二列 = 1 : 4 */
-.info-table {
-  display: grid;
-  grid-template-columns: 1fr 4fr;
-  font-size: 13px;
-  line-height: 1.6;
+.side-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
 }
 
-.info-key,
-.info-val {
-  padding: 12px 10px;
-  border-top: 1px solid rgba(85, 200, 195, 0.28);
-}
-
-.info-table > :nth-child(-n + 2) {
-  border-top: 0;
-}
-
-.info-key {
+/* 导航按钮：沿用 .tab-btn 的直角 + 青色描边，改为整行竖排 */
+.side-nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 10px;
+  font-family: inherit;
+  font-size: 13.5px;
+  line-height: 1.5;
+  text-align: left;
   color: #55c8c3;
-  text-align: center;
-  background: rgba(85, 200, 195, 0.08);
-  border-right: 1px solid rgba(85, 200, 195, 0.28);
+  background: transparent;
+  border: 1px solid rgba(64, 228, 220, 0.28);
+  border-radius: 0;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
 }
 
-.info-val {
-  color: #e6fffe;
-  word-break: break-word;
+.side-nav-btn:hover,
+.side-nav-btn:focus-visible {
+  color: #7ffff5;
+  border-color: #7ffff5;
+  background: rgba(64, 228, 220, 0.08);
+  outline: none;
+}
+
+/* 序号：小号、低对比，标题才是主体 */
+.side-nav-btn .nav-num {
+  flex: 0 0 auto;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  opacity: 0.6;
+}
+
+.side-nav-btn .nav-txt {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 当前小节：整块青底深字，与顶部横排按钮的选中态一致 */
+.side-nav-btn.is-active {
+  color: rgb(34, 33, 33);
+  background: #40e4dc;
+  border-color: #40e4dc;
+  font-weight: 600;
+}
+
+.side-nav-btn.is-active:hover {
+  color: rgb(34, 33, 33);
+  background: #7ffff5;
+  border-color: #7ffff5;
+}
+
+.side-nav-btn.is-active .nav-num {
+  opacity: 0.75;
+}
+
+.side-nav-tip {
+  margin: 0;
+  padding: 9px 12px 10px;
+  font-size: 11.5px;
+  letter-spacing: 0.5px;
+  text-align: center;
+  color: rgba(85, 200, 195, 0.55);
+  border-top: 1px solid rgba(85, 200, 195, 0.18);
 }
 
 /* ========== 响应式 ========== */
@@ -245,16 +270,19 @@
     grid-template-columns: 1fr;
   }
 
+  /* 窄屏：导航改到正文上方，不再固定吸顶，保证小屏也有目录可用 */
   .content-side {
     position: static;
+    order: -1;
+    margin-bottom: 8px;
+  }
+
+  .side-nav-btn {
+    font-size: 13px;
   }
 }
 
 @media (max-width: 560px) {
-  .content-nav {
-    top: 76px;
-  }
-
   .doc-title {
     font-size: 19px;
   }

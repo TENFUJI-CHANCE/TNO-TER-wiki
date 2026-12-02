@@ -1,0 +1,112 @@
+/* ============================================================
+   博客页专用样式（仅 blog.html 引用，不影响其他页面）
+   ------------------------------------------------------------
+   在 main.css 基础上做两件事：
+     1. 把 .news 从「300px 小框内滚动」改为随页面正常滚动
+     2. 把每条日志整理成卡片：日期 / 作者 / 标题 / 正文
+   配色严格沿用站点：深灰底 + #55c8c3 / #40e4dc 青色系 + 直角边框
+   ============================================================ */
+
+/* 覆盖 main.css 里 .news 的高度限制与居中 flex */
+.news {
+  display: block;
+  max-height: none;
+  margin: 56px auto 72px;
+  padding: 0 16px;
+}
+
+.news .news_part {
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0;
+  overflow: visible;
+}
+
+.post-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ========== 单条日志 ========== */
+.post-list > li.post {
+  margin: 0 0 20px;
+  padding: 18px 22px 16px;
+  border: 1px solid rgba(64, 228, 220, 0.28);
+  border-left: 3px solid #40e4dc;
+  border-radius: 0;
+  background: rgba(64, 228, 220, 0.04);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.post-list > li.post:hover {
+  border-color: rgba(64, 228, 220, 0.55);
+  border-left-color: #7ffff5;
+  background: rgba(64, 228, 220, 0.07);
+}
+
+/* 日期：小号、宽字距，像档案编号 */
+.post-date {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #55c8c3;
+  opacity: 0.75;
+}
+
+/* 作者 */
+.post-author {
+  margin-top: 6px;
+  font-size: 12.5px;
+  letter-spacing: 0.5px;
+  color: rgba(156, 238, 233, 0.75);
+}
+
+/* 标题 */
+.post-title {
+  margin: 10px 0 8px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.55;
+  letter-spacing: 0.5px;
+  color: #40e4dc;
+}
+
+/* 正文 */
+.post-body {
+  font-size: 13.5px;
+  line-height: 1.9;
+  color: rgba(230, 255, 254, 0.82);
+}
+
+.post-body p {
+  margin: 0 0 8px;
+}
+
+.post-body p:last-child {
+  margin-bottom: 0;
+}
+
+/* ========== 列表收尾 ========== */
+.blog-end {
+  margin: 26px 0 0;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-align: center;
+  color: rgba(85, 200, 195, 0.45);
+}
+
+/* ========== 小屏 ========== */
+@media (max-width: 575px) {
+  .news {
+    margin: 36px auto 48px;
+  }
+
+  .post-list > li.post {
+    padding: 14px 16px;
+  }
+
+  .post-title {
+    font-size: 15px;
+  }
+}

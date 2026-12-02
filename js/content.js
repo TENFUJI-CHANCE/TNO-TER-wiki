@@ -1,52 +1,60 @@
 /* ============================================================
- * 内容页：读取 data/content.md → 横向按钮（标签页）+ 单节正文
+ * 内容页：读取 data/content.md → 右侧快速导航 + 单节正文
  * ------------------------------------------------------------
- * 点哪个按钮，就只显示那一节内容。
+ * 点右侧哪个按钮，就只显示那一节内容。
+ * 目录只有一份：右侧 .side-nav-list（竖排，宽屏吸顶、窄屏置顶）。
  * 新增一节内容 = 在 data/content.md 里加一段 "## 标题"，无需改本文件。
  * 注：fetch 本地文件需通过 HTTP 服务打开（python3 -m http.server）
  * ============================================================ */
 
 const DATA_URL = './data/content.md';
 
-const navEl = document.querySelector('.content-nav');
 const bodyEl = document.querySelector('.content-body');
+const sideNavEl = document.querySelector('.side-nav-list');
+const sideBlockEl = document.querySelector('.side-nav');
+const sideTipEl = document.querySelector('.side-nav-tip');
 
-let sections = [];        // [{ id, title, el, btn }]
+let sections = [];        // [{ id, title, el, sideBtn }]
 let currentId = null;
 
 /* ========== 状态提示 ========== */
 function showHint(html) {
-  if (navEl) navEl.hidden = true;
+  if (sideBlockEl) sideBlockEl.hidden = true;
   bodyEl.innerHTML = `<p class="content-hint">${html}</p>`;
 }
 
-/* ========== 生成按钮 + 面板 ========== */
+/* ========== 生成导航按钮 + 面板 ========== */
 function buildSections(list) {
-  const navFrag = document.createDocumentFragment();
+  const sideFrag = document.createDocumentFragment();
   const bodyFrag = document.createDocumentFragment();
   const items = [];
 
-  list.forEach(raw => {
+  list.forEach((raw, index) => {
     const id = raw.id;
 
-    // 横向按钮
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'tab-btn content-nav-btn';
-    btn.id = `tab-${id}`;
-    btn.dataset.target = id;
-    btn.textContent = raw.title;
-    btn.setAttribute('role', 'tab');
-    btn.setAttribute('aria-controls', `panel-${id}`);
-    btn.setAttribute('aria-selected', 'false');
-    btn.tabIndex = -1;
+    // 右侧：竖排快速导航按钮（序号 + 标题）
+    const sideBtn = document.createElement('button');
+    sideBtn.type = 'button';
+    sideBtn.className = 'side-nav-btn';
+    sideBtn.dataset.target = id;
+    sideBtn.setAttribute('aria-controls', `panel-${id}`);
+
+    const num = document.createElement('span');
+    num.className = 'nav-num';
+    num.textContent = String(index + 1).padStart(2, '0');
+
+    const txt = document.createElement('span');
+    txt.className = 'nav-txt';
+    txt.textContent = raw.title;
+
+    sideBtn.append(num, txt);
 
     // 内容面板
     const panel = document.createElement('section');
     panel.className = 'doc-section';
     panel.id = `panel-${id}`;
     panel.setAttribute('role', 'tabpanel');
-    panel.setAttribute('aria-labelledby', `tab-${id}`);
+    panel.setAttribute('aria-label', raw.title);
 
     const title = document.createElement('h2');
     title.className = 'doc-title';
@@ -57,15 +65,16 @@ function buildSections(list) {
     md.innerHTML = raw.html;            // 内容来自本站 Markdown，可信
 
     panel.append(title, md);
-    navFrag.appendChild(btn);
+    sideFrag.appendChild(sideBtn);
     bodyFrag.appendChild(panel);
 
-    items.push({ id, title: raw.title, el: panel, btn });
+    items.push({ id, title: raw.title, el: panel, sideBtn });
   });
 
-  navEl.setAttribute('role', 'tablist');
-  navEl.replaceChildren(navFrag);
   bodyEl.replaceChildren(bodyFrag);
+
+  if (sideNavEl) sideNavEl.replaceChildren(sideFrag);
+  if (sideTipEl) sideTipEl.textContent = `共 ${items.length} 节 · 点击切换`;
 
   return items;
 }
@@ -80,9 +89,13 @@ function showSection(id, options) {
   sections.forEach(item => {
     const on = item === target;
     item.el.classList.toggle('is-active', on);
-    item.btn.classList.toggle('is-active', on);
-    item.btn.setAttribute('aria-selected', on ? 'true' : 'false');
-    item.btn.tabIndex = on ? 0 : -1;
+
+    // 快速导航：高亮 + 标记当前项，读屏也能听出位置
+    if (item.sideBtn) {
+      item.sideBtn.classList.toggle('is-active', on);
+      if (on) item.sideBtn.setAttribute('aria-current', 'true');
+      else item.sideBtn.removeAttribute('aria-current');
+    }
   });
 
   currentId = target.id;
@@ -101,7 +114,7 @@ function showSection(id, options) {
 
 /* ========== 启动 ========== */
 async function boot() {
-  if (!navEl || !bodyEl) return;
+  if (!bodyEl) return;
 
   let parsed = [];
   try {
@@ -124,24 +137,26 @@ async function boot() {
   sections = buildSections(parsed);
 
   // 点击按钮切换
-  navEl.addEventListener('click', e => {
-    const btn = e.target.closest('.content-nav-btn');
-    if (btn) showSection(btn.dataset.target);
-  });
+  if (sideNavEl) {
+    sideNavEl.addEventListener('click', e => {
+      const btn = e.target.closest('.side-nav-btn');
+      if (btn) showSection(btn.dataset.target);
+    });
 
-  // 键盘左右方向键切换
-  navEl.addEventListener('keydown', e => {
-    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-    const index = sections.findIndex(item => item.id === currentId);
-    if (index < 0) return;
+    // 竖排列表：上下方向键切换并移动焦点
+    sideNavEl.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
+      const index = sections.findIndex(item => item.id === currentId);
+      if (index < 0) return;
 
-    const step = e.key === 'ArrowRight' ? 1 : -1;
-    const next = sections[(index + step + sections.length) % sections.length];
+      const step = e.key === 'ArrowDown' ? 1 : -1;
+      const next = sections[(index + step + sections.length) % sections.length];
 
-    e.preventDefault();
-    showSection(next.id);
-    next.btn.focus();
-  });
+      e.preventDefault();
+      showSection(next.id);
+      next.sideBtn.focus();
+    });
+  }
 
   // 初始：优先取地址栏 #锚点，否则第一节
   const initial = decodeURIComponent(location.hash.slice(1));

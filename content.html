@@ -77,31 +77,24 @@
         </div>
     </div>
 
-    <!-- 正文：左「横向目录 + Markdown 内容」，右「2×2 信息表」 -->
+    <!-- 正文：左「Markdown 内容」，右「玩法内容快速导航」 -->
     <div class="container content-wrap">
         <div class="content-layout">
 
             <!-- 左侧：内容区 -->
             <section class="content-main">
-                <!-- 横向目录：由 data/content.md 里的 "## 标题" 自动生成 -->
-                <nav class="content-nav" aria-label="内容目录"></nav>
-
                 <!-- Markdown 渲染结果 -->
                 <div class="content-body">
                     <p class="content-hint">正在加载内容…</p>
                 </div>
             </section>
 
-            <!-- 右侧：2×2 信息表，左列 : 右列 = 1 : 4 -->
+            <!-- 右侧：玩法内容快速导航（唯一的目录，按钮由 js/content.js 生成） -->
             <aside class="content-side">
-                <div class="info-card">
-                    <div class="info-card-title">详细信息</div>
-                    <div class="info-table">
-                        <div class="info-key">状态</div>
-                        <div class="info-val">已发布 ＋ 开发中</div>
-                        <div class="info-key">最近更新</div>
-                        <div class="info-val">2025.9.8</div>
-                    </div>
+                <div class="side-nav">
+                    <div class="side-nav-title">玩法介绍</div>
+                    <nav class="side-nav-list" aria-label="玩法内容导航"></nav>
+                    <p class="side-nav-tip">正在加载…</p>
                 </div>
             </aside>
 
